@@ -1,0 +1,6 @@
+{
+  "name": "Cyborg Landing Page",
+  "description": "A dark, cyborg-themed landing page with neon glow button animations, flexible grids, and vanilla JS scroll transitions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
