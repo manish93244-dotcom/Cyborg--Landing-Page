@@ -1,13 +1,710 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CYBORG.OS // Next-Gen Human Augmentation</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYBORG_NETWORK // Techfest, IIT Bombay College Ambassador</title>
+  
+  <!-- CSS Stylesheet -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;900&family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #050505;
+      color: #f3f4f6;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Cosmic Grid Grid Background */
+    .matrix-bg {
+      background-color: #050505;
+      background-image: 
+        radial-gradient(circle at 2px 2px, #1a1a1a 1px, transparent 0),
+        radial-gradient(ellipse at 50% 10%, rgba(0, 243, 255, 0.15) 0%, transparent 70%);
+      background-size: 40px 40px, 100% 100%;
+      background-position: center;
+      min-height: 100vh;
+    }
+
+    /* Container sizing */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Floating navigation bar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(5, 5, 5, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.05);
+      padding: 20px 0;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-decoration: none;
+    }
+
+    .logo-diamond {
+      width: 32px;
+      height: 32px;
+      border: 2px solid #00f3ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(45deg);
+      box-shadow: 0 0 10px #00f3ff;
+    }
+
+    .logo-inner {
+      width: 14px;
+      height: 14px;
+      background-color: #00f3ff;
+    }
+
+    .logo-text {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 24px;
+      font-weight: 900;
+      text-transform: uppercase;
+      font-style: italic;
+      color: #fff;
+      letter-spacing: -1px;
+    }
+
+    .logo-text span {
+      color: #00f3ff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(0, 243, 255, 0.6);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: #00f3ff;
+      border-bottom: 2px solid #00f3ff;
+      padding-bottom: 4px;
+    }
+
+    /* Project Leads badge */
+    .lead-badge {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lead-info {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 1.2;
+    }
+
+    .lead-title {
+      font-size: 9px;
+      color: #00f3ff;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+    }
+
+    .lead-name {
+      font-size: 11px;
+      color: #fff;
+      font-weight: 900;
+      font-style: italic;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #00f3ff;
+      border-radius: 55%;
+      box-shadow: 0 0 8px #00f3ff;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    /* Glowing header horizontal line */
+    .glow-header-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(to right, transparent, #00f3ff, transparent);
+      box-shadow: 0 0 15px #00f3ff;
+      z-index: 50;
+    }
+
+    /* Hero Section utilizing modern flex columns */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+      padding: 80px 0;
+    }
+
+    .hero-content {
+      flex: 1 1 500px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      background-color: #ff00ff;
+      color: #000;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 900;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 24px;
+      box-shadow: 4px 4px 0px #00f3ff;
+    }
+
+    .hero-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 64px;
+      font-weight: 950;
+      line-height: 0.9;
+      text-transform: uppercase;
+      font-style: italic;
+      letter-spacing: -2px;
+      margin-bottom: 24px;
+    }
+
+    .hero-title span {
+      color: #00f3ff;
+      text-shadow: 0 0 30px rgba(0, 243, 255, 0.4);
+    }
+
+    .hero-desc {
+      font-size: 18px;
+      line-height: 1.6;
+      color: #9ca3af;
+      border-left: 2px solid #ff00ff;
+      padding-left: 24px;
+      font-style: italic;
+      margin-bottom: 32px;
+    }
+
+    /* Action Buttons with Angle Skew and Glows */
+    .btn-row {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 16px 36px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      text-decoration: none;
+      transform: skewX(-12px);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn-cyan {
+      background-color: #00f3ff;
+      color: #000;
+      border: none;
+    }
+
+    .btn-cyan:hover {
+      box-shadow: 0 0 40px #00f3ff;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-outline:hover {
+      border-color: #ff00ff;
+      color: #ff00ff;
+      box-shadow: 0 0 25px rgba(255, 0, 255, 0.4);
+    }
+
+    /* Stat meters row */
+    .stats-row {
+      display: flex;
+      gap: 40px;
+      margin-top: 48px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 32px;
+    }
+
+    .stat-item {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .stat-number {
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-top: 4px;
+    }
+
+    /* Visual schematic HUD panel */
+    .hero-visual {
+      flex: 1 1 400px;
+      background: rgba(24, 24, 27, 0.4);
+      border: 1px solid rgba(0, 243, 255, 0.15);
+      padding: 24px;
+      position: relative;
+    }
+
+    .hud-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-b: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+
+    .hud-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .hud-subtitle {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: #4b5563;
+    }
+
+    .hud-radar {
+      height: 200px;
+      background-color: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .radar-circle {
+      position: absolute;
+      border: 1px dashed rgba(0, 243, 255, 0.15);
+      border-radius: 50%;
+    }
+
+    .radar-circle-1 { width: 140px; height: 140px; animation: spin-clockwise 20s linear infinite; }
+    .radar-circle-2 { width: 100px; height: 100px; animation: spin-counter 10s linear infinite; }
+
+    @keyframes spin-clockwise {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spin-counter {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    .radar-center {
+      width: 32px;
+      height: 32px;
+      background-color: #00f3ff;
+      border-radius: 50%;
+      box-shadow: 0 0 15px #00f3ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+    }
+
+    .radar-inner-dot {
+      width: 12px;
+      height: 12px;
+      background-color: #fff;
+      border-radius: 50%;
+    }
+
+    /* Calibration sliders section style */
+    .sliders-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .slider-row {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+    }
+
+    .slider-info {
+      display: flex;
+      justify-content: space-between;
+      color: #9ca3af;
+      margin-bottom: 4px;
+    }
+
+    .slider-info span:last-child {
+      color: #00f3ff;
+    }
+
+    .slider-track {
+      height: 4px;
+      background-color: #1f2937;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .slider-fill {
+      height: 100%;
+      background-color: #00f3ff;
+      width: 82%;
+    }
+
+    /* 🚀 PROJECT OVERVIEW PANEL */
+    .overview-section {
+      padding: 80px 0;
+    }
+
+    .overview-card {
+      background-color: #050505;
+      border: 2px solid #00f3ff;
+      padding: 40px;
+      position: relative;
+      box-shadow: 0 0 25px rgba(0, 243, 255, 0.15);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .card-corners {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+    }
+
+    .corner-tl { top: -2px; left: -2px; border-top: 2px solid #ff00ff; border-left: 2px solid #ff00ff; }
+    .corner-tr { top: -2px; right: -2px; border-top: 2px solid #00f3ff; border-right: 2px solid #00f3ff; }
+    .corner-bl { bottom: -2px; left: -2px; border-b: 2px solid #00f3ff; border-left: 2px solid #00f3ff; }
+    .corner-br { bottom: -2px; right: -2px; border-b: 2px solid #ff00ff; border-right: 2px solid #ff00ff; }
+
+    .overview-left {
+      flex: 1 1 500px;
+      text-align: left;
+    }
+
+    .overview-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      background-color: rgba(0, 243, 255, 0.1);
+      border: 1px solid rgba(0, 243, 255, 0.3);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: #00f3ff;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      margin-bottom: 16px;
+    }
+
+    .overview-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      text-transform: uppercase;
+      font-style: italic;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .overview-desc {
+      color: #d1d5db;
+      font-size: 16px;
+      line-height: 1.6;
+      border-left: 2px solid #ff00ff;
+      padding-left: 20px;
+      font-style: italic;
+    }
+
+    /* Tech Stack image replica component */
+    .tech-stack-card {
+      flex: 0 1 320px;
+      background-color: #0d0d0d;
+      border: 1px solid rgba(255, 0, 255, 0.3);
+      padding: 24px;
+      position: relative;
+      box-shadow: 4px 4px 0px rgba(255, 0, 255, 0.15);
+      text-align: left;
+    }
+
+    .tech-card-header {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 900;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tech-icon {
+      width: 8px;
+      height: 8px;
+      background-color: #ff00ff;
+      transform: rotate(45deg);
+    }
+
+    .tech-list {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      color: #d1d5db;
+    }
+
+    .tech-list li {
+      position: relative;
+      padding-left: 16px;
+    }
+
+    .tech-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #ff00ff;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .tech-list strong {
+      color: #fff;
+    }
+
+    /* Scroll Reveal Transition Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease-out;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive adjusts */
+    @media (max-width: 768px) {
+      .hero-title { font-size: 40px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body class="matrix-bg">
+  <div class="glow-header-line"></div>
+
+  <!-- NAVIGATION -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <div class="logo-diamond">
+          <div class="logo-inner"></div>
+        </div>
+        <span class="logo-text">CYBORG<span>_NETWORK</span></span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#" class="active">Interface</a></li>
+        <li><a href="#overview">Neural_Link</a></li>
+        <li><a href="#overview">Specs</a></li>
+      </ul>
+
+      <div class="lead-badge">
+        <div class="lead-info">
+          <div class="lead-title">PROJECT LEAD</div>
+          <div class="lead-name">Manish Kumar</div>
+        </div>
+        <div class="pulse-dot"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">Priority Alpha Protocol</div>
+        <h1 class="hero-title"><span>AUGMENT</span><br>YOUR_REALITY</h1>
+        <p class="hero-desc">Integrating biosynthetic architecture with high-fidelity neural processing. The future is no longer scheduled; it is installed.</p>
+        
+        <div class="btn-row">
+          <a href="#overview" class="btn btn-cyan">INITIALIZE SYNC</a>
+          <a href="#overview" class="btn btn-outline">VIEW SPECS</a>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-item">
+            <div class="stat-number">0.01μs</div>
+            <div class="stat-label">Synapse Latency</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">450%</div>
+            <div class="stat-label">Fibre Reflex Gain</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">99.8%</div>
+            <div class="stat-label">Integrative Acc.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE VISUAL DISPLAY -->
+      <div class="hero-visual">
+         <div class="hud-header">
+           <div class="hud-title">BIOMETRIC GRID FEED</div>
+         </div>
+         <div class="hud-radar">
+           <div class="radar-circle radar-circle-1"></div>
+           <div class="radar-circle radar-circle-2"></div>
+           <div class="radar-center">
+             <div class="radar-inner-dot"></div>
+           </div>
+         </div>
+
+         <div class="sliders-panel">
+           <div class="slider-row">
+             <div class="slider-info"><span>SYNAPTIC LINK SYNC</span><span>96%</span></div>
+             <div class="slider-track"><div class="slider-fill" style="width: 96%; background-color: #00f3ff;"></div></div>
+           </div>
+           <div class="slider-row">
+             <div class="slider-info"><span>BIO-RESERVE CELL CAPACITY</span><span>89%</span></div>
+             <div class="slider-track"><div class="slider-fill" style="width: 89%; background-color: #10b981;"></div></div>
+           </div>
+           <div class="slider-row">
+             <div class="slider-info"><span>THERMAL COMPRESSION LOAD</span><span>41°C</span></div>
+             <div class="slider-track"><div class="slider-fill" style="width: 41%; background-color: #f43f5e;"></div></div>
+           </div>
+         </div>
+      </div>
+    </section>
+
+    <!-- 🚀 PROJECT OVERVIEW SECTION -->
+    <section class="overview-section" id="overview">
+      <div class="overview-card reveal">
+        <div class="card-corners corner-tl"></div>
+        <div class="card-corners corner-tr"></div>
+        <div class="card-corners corner-bl"></div>
+        <div class="card-corners corner-br"></div>
+
+        <div class="overview-left">
+          <div class="overview-badge">MISSION BRIEF // CAMPUS UPLINK</div>
+          <h2 class="overview-title">🚀 PROJECT_OVERVIEW</h2>
+          <p class="overview-desc">
+            This project is a high-tech, futuristic landing page designed and developed for <strong>Techfest, IIT Bombay</strong> as part of the College Ambassador tasks. The website utilizes a sci-fi/cybernetic aesthetic to create an immersive user experience, focusing on modern web layouts, clean animations, and responsive design.
+          </p>
+        </div>
+
+        <!-- Tech Stack design based on user input -->
+        <div class="tech-stack-card">
+          <div class="tech-card-header">
+            <div class="tech-icon"></div>
+            🛠 Tech Stack
+          </div>
+          <ul class="tech-list">
+            <li><strong>Frontend:</strong> HTML5, CSS3, JavaScript (Vanilla)</li>
+            <li><strong>Design Theme:</strong> Dark mode with neon glow accents (Cyberpunk/Cyborg style)</li>
+            <li><strong>Deployment:</strong> Hosted live on GitHub Pages</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Vanilla Scroll Reveal Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const revealElements = document.querySelectorAll(".reveal");
+      
+      const revealOnScroll = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+          } else {
+            entry.target.classList.remove("active");
+          }
+        });
+      }, {
+        threshold: 0.15
+      });
+
+      revealElements.forEach(el => revealOnScroll.observe(el));
+      
+      // Seed initial active
+      setTimeout(() => {
+        document.querySelector(".reveal").classList.add("active");
+      }, 100);
+    });
+  </script>
+</body>
 </html>
 
